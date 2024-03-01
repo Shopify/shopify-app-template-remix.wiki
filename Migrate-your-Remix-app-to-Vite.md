@@ -134,9 +134,6 @@ When using Vite, the way you can set Remix configurations differs slightly.
         server: {
           port: Number(process.env.PORT || 3000),
           hmr: hmrConfig,
-          fs: {
-            allow: ["app"],
-          },
         },
         plugins: [
           remix({
@@ -193,9 +190,6 @@ When using Vite, the way you can set Remix configurations differs slightly.
         server: {
           port: Number(process.env.PORT || 3000),
           hmr: hmrConfig,
-          fs: {
-            allow: ["app"],
-          },
         },
         plugins: [
           remix({
