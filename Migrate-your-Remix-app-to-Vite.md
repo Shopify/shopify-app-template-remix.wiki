@@ -275,7 +275,7 @@ The main changes are that the `<LiveReload />` component is no longer required, 
       }
     ```
 
-2. Stop using the `links` export in your routes.
+2. Only use the `links` export in your routes when you're importing global CSS, and add the `?url` flag when using `links`. Use CSS module imports for app-specific CSS files.
 
     The following exports were included in previous versions of the template. You might need to remove exports from other routes in your app.
 
@@ -291,16 +291,16 @@ The main changes are that the `<LiveReload />` component is no longer required, 
 
     ```diff
     - import polarisStyles from "@shopify/polaris/build/esm/styles.css";
-    + import "@shopify/polaris/build/esm/styles.css";
-    - export const links = () => [{ rel: "stylesheet", href: polarisStyles }];
+    + import polarisStyles from "@shopify/polaris/build/esm/styles.css?url";
+    export const links = () => [{ rel: "stylesheet", href: polarisStyles }];
     ```
 
     `/app/routes/auth.login/route.[tsx|jsx]`:
 
     ```diff
     - import polarisStyles from "@shopify/polaris/build/esm/styles.css";
-    + import "@shopify/polaris/build/esm/styles.css";
-    - export const links = () => [{ rel: "stylesheet", href: polarisStyles }];
+    + import polarisStyles from "@shopify/polaris/build/esm/styles.css?url";
+    export const links = () => [{ rel: "stylesheet", href: polarisStyles }];
     ```
 
 3. Because the app is using the `Bundler` `moduleResolution` value, you can no longer use `require()` statements. Because of this, you need to update the import for Polaris translations in
