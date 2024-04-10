@@ -11,6 +11,7 @@ Add a `server.js` to the root of your application.
 Remix provides an [example Express server](https://github.com/remix-run/remix/blob/main/templates/express/server.js), that can be modified slightly to work with the Shopify CLI. You must set the port to the `FRONTEND_PORT` environment variable set by the Shopify CLI.
 
 ```diff
+// server.js
 import { createRequestHandler } from "@remix-run/express";
 import { installGlobals } from "@remix-run/node";
 import compression from "compression";
