@@ -6,7 +6,7 @@ The following provides an example using a custom Express server with the App Tem
 
 ## Add a server file
 
-Add a `server.js` to the root of your application. 
+Add a `server.js` file to the root of your application. 
 
 Remix provides an [example Express server](https://github.com/remix-run/remix/blob/main/templates/express/server.js), that can be modified slightly to work with the Shopify CLI. You must set the port to the `FRONTEND_PORT` environment variable set by the Shopify CLI.
 
