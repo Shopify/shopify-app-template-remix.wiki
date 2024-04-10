@@ -10,7 +10,7 @@ Add a `server.js` to the root of your application.
 
 Remix provides an [example Express server](https://github.com/remix-run/remix/blob/main/templates/express/server.js), that can be modified slightly to work with the Shopify CLI. You must set the port to the `FRONTEND_PORT` environment variable set by the Shopify CLI.
 
-```js
+```diff
 import { createRequestHandler } from "@remix-run/express";
 import { installGlobals } from "@remix-run/node";
 import compression from "compression";
@@ -61,8 +61,8 @@ app.use(morgan("tiny"));
 // handle SSR requests
 app.all("*", remixHandler);
 
-// FRONTEND_PORT is set by the Shopify CLI
-const port = process.env.FRONTEND_PORT;
++ // FRONTEND_PORT is set by the Shopify CLI
++ const port = process.env.FRONTEND_PORT;
 app.listen(port, () =>
   console.log(`Express server listening at http://localhost:${port}`)
 );
