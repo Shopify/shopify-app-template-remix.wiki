@@ -100,7 +100,7 @@ const hmrConfig = {
   clientPort: 64999,
 };
 ```
-[!NOTE]
-The above setup HMR setup will only work while using the Chrome web browser.
+> [!NOTE]
+> The above setup HMR setup will only work while using the Chrome web browser.
 
 
