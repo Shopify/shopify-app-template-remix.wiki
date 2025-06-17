@@ -38,7 +38,7 @@ To use Vite in your app, you need to add some additional dependencies, and updat
     pnpm add vite-tsconfig-paths
     ```
 
-2. Make sure that all of your `@remix-run` dependencies are at least `2.7.0`, and set the `type` setting to `module` so it works with `"moduleResolution": "Bundler"`:
+2. Make sure that all of your `@remix-run` dependencies are at-least `2.7.0`, and set the `type` setting to `module` so it works with `"moduleResolution": "Bundler"`:
 
     `/package.json`
 
@@ -56,6 +56,36 @@ To use Vite in your app, you need to add some additional dependencies, and updat
       "devDependencies": {
     -   "@remix-run/eslint-config": "^2.0.0",
     +   "@remix-run/eslint-config": "^2.7.0",
+      },
+    ```
+
+3. Move `@remix-run/dev` to `devDependencies`:
+
+    ```diff
+      "dependencies": {
+    -   "@remix-run/dev": "^2.7.0",
+      },
+      "devDependencies": {
+    +   "@remix-run/dev": "^2.7.0",
+      },
+    ```
+
+4. Remove the `@shopify/shopify-app-remix` dependency:
+
+    ```diff
+      "dependencies": {
+    -   "@shopify/shopify-app-remix": "^2.4.0",
+      },
+    ```
+
+    Depending on your app, this may be a no-op.
+
+5. Make sure `@shopify/shopify-app-remix` is at-least 3.1.0:
+
+    ```diff
+      "dependencies": {
+    -   "@shopify/shopify-app-remix": "^2.4.0",
+    +   "@shopify/shopify-app-remix": "^3.1.0",
       },
     ```
 
@@ -84,6 +114,60 @@ Because the app now runs on Vite scripts, you need to update the scripts that ar
     - [hmr_server]
     - http_paths = ["/ping"]
     ```
+
+3. Remove the CLI dependency from your `package.json` file:
+
+    ```diff
+      "scripts": {
+    -   "shopify": "shopify",
+      },
+    ```
+
+4. Make sure the Shopify CLI is installed globally.
+
+    Using NPM:
+
+    ```bash
+    npm install -g @shopify/cli@latest
+    ```
+
+    Using Yarn:
+
+    ```bash
+    yarn global add @shopify/cli@latest
+    ```
+
+    Using Pnpm:
+
+    ```bash
+    pnpm add -g @shopify/cli@latest
+    ```
+
+    [More info](https://shopify.dev/docs/api/shopify-cli#installation)
+
+## Update Node version
+
+Whilst we are upgrading to Vite, we can also upgrade to at-least Node 20.  You can skip this if you are already using Node 20 or later.
+
+1. Update the Node version in your `package.json` file:
+
+    ```diff
+      "engines": {
+    -   "node": ">=18.0.0",
+    +   "node": ">=20.0.0",
+      },
+    ```
+
+2. Install Node 20:
+
+    Using NVM:
+
+    ```bash
+    nvm install 20.17
+    nvm use 20.17
+    ```
+
+    Alternatively you can download the Node 20 installer from the [Node website](https://nodejs.org/en/download).
 
 ## Update configuration files
 
@@ -125,7 +209,7 @@ When using Vite, the way you can set Remix configurations differs slightly.
         hmrConfig = {
           protocol: "wss",
           host: host,
-          port: parseInt(process.env.FRONTEND_PORT!) || 8002,
+          port: Number(process.env.FRONTEND_PORT || 8002),
           clientPort: 443,
         };
       }
@@ -241,6 +325,10 @@ To do that, create a new file called `env.d.ts`, with the following contents:
       }
     ```
 
+## Remove Response
+
+Previously, `entry.server.tsx` had `import { Response } from "@remix-run/node";`. This is no longer needed.  By removing the import, the file will use the native Response directly instead of the Response exported from Remix.
+
 ## Update route files
 
 After your app is fully configured, you can start updating your routes.
@@ -309,6 +397,22 @@ The main changes are that the `<LiveReload />` component is no longer required, 
     +   return json({ errors, polarisTranslations });
       };
     ```
+
+## Upgrade Shopify app Remix
+
+Depending on your app, this may be a no-op.
+
+1. Make sure `@shopify/shopify-app-remix` is at-least 3.1.0:
+
+    ```diff
+      "dependencies": {
+    -   "@shopify/shopify-app-remix": "^2.4.0",
+    +   "@shopify/shopify-app-remix": "^3.1.0",
+      },
+    ```
+
+2. Follow the [v3 migration](https://github.com/Shopify/shopify-app-js/blob/main/packages/apps/shopify-app-remix/docs/MIGRATION_V3.md) guide for `@shopify/shopify-app-remix`.
+
 
 ## Make additional changes as required
 
