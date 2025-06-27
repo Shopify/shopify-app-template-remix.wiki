@@ -1,15 +1,6 @@
-To improve and extend Remix's bundling capabilities, [Vite has been added to Remix as an alternative bundler](https://remix.run/blog/remix-vite-stable).
-In the future, Vite will become the default bundler for Remix.
+On February 21st 2024 the [Remix app template](https://github.com/Shopify/shopify-app-template-remix) was migrated to Vite.  If you created your app before then, you can use this guide to migrate to Vite.
 
-Beginning in late February 2024, Shopify CLI uses Vite in its [Remix app template](/docs/api/shopify-app-remix), and all new apps now use Vite by default.
-
-If you have a Remix app and want to migrate to Vite, then you can follow the instructions in this page.
-
-## Prerequisites
-
-Your app was created before February 21, 2024.
-
-Any new apps created after that date already use Vite.
+If your app was created after February 21st 2024 you do not need this guide.
 
 ## Update the app dependencies
 
